@@ -6,6 +6,10 @@
 <title>CertITech · Network+ (N10-009) Study App: Subnetting, Ports, PBQ Labs</title>
 <meta name="description" content="An offline study app for the CompTIA Network+ N10-009 exam. Unlimited subnetting practice, port flashcards, 7 scenario drills, 8 PBQ labs, and 169 original practice questions. $40, no subscription.">
 <link rel="canonical" href="https://www.certitechpr.com/">
+<link rel="alternate" hreflang="en" href="https://www.certitechpr.com/">
+<link rel="alternate" hreflang="es" href="https://www.certitechpr.com/es/">
+<link rel="alternate" hreflang="pt" href="https://www.certitechpr.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://www.certitechpr.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.certitechpr.com/">
 <meta property="og:title" content="CertITech: Stop memorizing. Start drilling.">
@@ -13,139 +17,15 @@
 <meta property="og:image" content="https://www.certitechpr.com/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2f57'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EC%3Ctspan fill='%2364b5f6'%3EI%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --navy: #0b1f3a; --navy-2: #0f2f57; --blue: #1565c0; --blue-2: #1e88e5; --sky: #64b5f6;
-    --bg: #f5f7fb; --surface: #fff; --surface-2: #eef2f8; --border: #d9e0ea;
-    --text: #1b2433; --muted: #5b677a; --good: #2e7d32;
-    --radius: 12px; --shadow: 0 1px 3px rgba(20,30,50,.08), 0 8px 24px rgba(20,30,50,.07);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  a { color: var(--blue); }
-  img { max-width: 100%; height: auto; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 17px; transition: transform .1s, box-shadow .1s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--blue-2); color: #fff; box-shadow: 0 6px 18px rgba(30,136,229,.35); }
-  .btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
-  .btn-outline { color: var(--blue); border: 1.5px solid var(--blue); background: #fff; }
-
-  /* Header */
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,31,58,.92); backdrop-filter: blur(8px); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .logo { color: #fff; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.3px; }
-  .logo span { color: var(--sky); }
-  nav a { color: #cfe0f5; text-decoration: none; margin-left: 22px; font-size: 15px; }
-  nav a:hover { color: #fff; }
-  nav .btn { padding: 8px 16px; font-size: 15px; margin-left: 22px; color: #fff; }
-
-  /* Hero */
-  .hero { color: #fff; background: radial-gradient(1000px 600px at 90% 120%, #1e88e5 0%, rgba(30,136,229,0) 60%), linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, #12406f 100%); padding: 72px 0 84px; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
-  .badge { display: inline-block; font-size: 14px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); }
-  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -1.5px; margin: 18px 0 16px; }
-  .hero p.lead { font-size: 20px; color: #dbe9f8; margin: 0 0 28px; }
-  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero .fine { margin-top: 18px; font-size: 15px; color: #9fbcdc; }
-  .hero .fine strong { color: #fff; }
-  .hero .shot img { border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.15); transform: perspective(1400px) rotateY(-10deg) rotateX(3deg); }
-
-  section { padding: 72px 0; scroll-margin-top: 60px; }
-  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.6px; line-height: 1.15; margin: 0 0 14px; }
-  .sub { color: var(--muted); font-size: 19px; margin: 0 0 36px; max-width: 720px; }
-  .center { text-align: center; }
-  .center .sub { margin-left: auto; margin-right: auto; }
-
-  /* Problem */
-  .problem { background: var(--surface); }
-  .pains { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto 28px; }
-  .pain { background: var(--surface-2); border-radius: var(--radius); padding: 18px 20px; }
-  .punch { font-size: 22px; font-weight: 700; text-align: center; margin: 0; }
-  .punch span { color: var(--blue); }
-
-  /* Features */
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 72px; }
-  .feature:last-child { margin-bottom: 0; }
-  .feature.flip .copy { order: 2; }
-  .feature h3 { font-size: 26px; margin: 0 0 10px; letter-spacing: -.3px; }
-  .feature .icon { font-size: 30px; }
-  .feature p { color: var(--muted); margin: 0 0 12px; }
-  .feature ul { margin: 0; padding-left: 20px; color: var(--muted); }
-  .feature li { margin: 4px 0; }
-  .feature img { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
-
-  .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 64px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-  .card h4 { margin: 6px 0 6px; font-size: 19px; }
-  .card p { margin: 0; color: var(--muted); font-size: 16px; }
-
-  /* Compare */
-  .compare { background: var(--surface); }
-  table { width: 100%; max-width: 860px; margin: 0 auto; border-collapse: collapse; font-size: 16px; }
-  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: center; }
-  th:first-child, td:first-child { text-align: left; }
-  thead th { font-size: 15px; color: var(--muted); font-weight: 600; }
-  th.us, td.us { background: #e3eefc; font-weight: 700; color: var(--blue); }
-  thead th.us { color: var(--blue); border-radius: 10px 10px 0 0; }
-  .yes { color: var(--good); font-weight: 700; }
-  .no { color: #9aa7b8; }
-
-  /* Who + simple */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .checks { list-style: none; padding: 0; margin: 0; }
-  .checks li { padding: 8px 0 8px 32px; position: relative; }
-  .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--good); font-weight: 800; }
-
-  /* Free */
-  .free { background: linear-gradient(135deg, #e3eefc, #f5f9ff); }
-  .free .box { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; background: var(--surface); border-radius: 16px; padding: 36px; box-shadow: var(--shadow); }
-  .free .dl { display: flex; flex-direction: column; gap: 12px; }
-
-  /* Pricing */
-  .price-card { max-width: 520px; margin: 0 auto; background: var(--surface); border: 2px solid var(--blue-2); border-radius: 18px; padding: 36px; text-align: center; box-shadow: 0 16px 40px rgba(21,101,192,.15); }
-  .price { font-size: 64px; font-weight: 800; letter-spacing: -2px; margin: 6px 0 0; }
-  .price small { font-size: 20px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
-  .price-card .checks { text-align: left; margin: 22px 0 26px; }
-  .price-card .btn { width: 100%; font-size: 19px; }
-  .price-card .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
-
-  /* FAQ */
-  .faq { max-width: 800px; margin: 0 auto; }
-  details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; }
-  summary { cursor: pointer; padding: 18px 22px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 0; padding: 0 22px 18px; color: var(--muted); }
-
-  footer { background: var(--navy); color: #9fbcdc; padding: 40px 0; font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  footer a { color: #cfe0f5; }
-  footer .legal { max-width: 640px; }
-
-  @media (max-width: 860px) {
-    nav a:not(.btn) { display: none; }
-    .hero { padding: 48px 0 56px; }
-    .hero .wrap, .feature, .two, .free .box { grid-template-columns: 1fr; gap: 28px; }
-    .hero .shot img { transform: none; }
-    .feature.flip .copy { order: 0; }
-    .feature { margin-bottom: 56px; }
-    .pains, .extras { grid-template-columns: 1fr; }
-    section { padding: 56px 0; }
-    .free .box { padding: 24px; }
-    table { font-size: 14px; }
-    th, td { padding: 10px 6px; }
-  }
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#">Cert<span>ITech</span></a>
+    <a class="logo" href="/">Cert<span>ITech</span></a>
     <nav>
+      <span class="lang"><a href="/" aria-current="true" lang="en">EN</a><a href="/es/" lang="es">ES</a><a href="/pt/" lang="pt">PT</a></span>
       <a href="#features">Features</a>
       <a href="#free">Free cheat sheet</a>
       <a href="#faq">FAQ</a>
@@ -167,7 +47,7 @@
       </div>
       <p class="fine"><strong>One payment</strong> · No subscription · No account · Works offline</p>
     </div>
-    <div class="shot"><img src="img/01-dashboard.png" alt="CertITech dashboard showing a readiness score, domain progress, and the weakest area to study next" width="1280" height="800"></div>
+    <div class="shot"><img src="/img/01-dashboard.png" alt="CertITech dashboard showing a readiness score, domain progress, and the weakest area to study next" width="1280" height="800"></div>
   </div>
 </section>
 
@@ -202,7 +82,7 @@
           <li>Speed mode times you for exam pace</li>
         </ul>
       </div>
-      <img src="img/02-subnetting.png" alt="Subnetting trainer with a worked step-by-step solution" loading="lazy" width="1280" height="800">
+      <img src="/img/02-subnetting.png" alt="Subnetting trainer with a worked step-by-step solution" loading="lazy" width="1280" height="800">
     </div>
 
     <div class="feature flip">
@@ -217,7 +97,7 @@
           <li>Troubleshooting steps, OSI layers, cabling, wireless, and tools</li>
         </ul>
       </div>
-      <img src="img/03-pbq.png" alt="PBQ lab where firewall rules are ordered to meet a policy" loading="lazy" width="1280" height="800">
+      <img src="/img/03-pbq.png" alt="PBQ lab where firewall rules are ordered to meet a policy" loading="lazy" width="1280" height="800">
     </div>
 
     <div class="feature">
@@ -231,7 +111,7 @@
           <li>Authentication, cloud and modern networks</li>
         </ul>
       </div>
-      <img src="img/04-drills.png" alt="Scenario drill reading interface counter output" loading="lazy" width="1280" height="800">
+      <img src="/img/04-drills.png" alt="Scenario drill reading interface counter output" loading="lazy" width="1280" height="800">
     </div>
 
     <div class="feature flip">
@@ -245,7 +125,7 @@
           <li><strong>Timed exams</strong> of 25, 50, or a full 90 questions, with a per-domain score report</li>
         </ul>
       </div>
-      <img src="img/05-exam.png" alt="Timed practice exam with a question navigator" loading="lazy" width="1280" height="800">
+      <img src="/img/05-exam.png" alt="Timed practice exam with a question navigator" loading="lazy" width="1280" height="800">
     </div>
 
     <div class="extras">
@@ -306,8 +186,8 @@
         <p class="sub" style="margin-bottom:0">A 2-page printable PDF with the subnetting table, the block-size method, and the exam-list ports. Free to download and share. Also available in Spanish.</p>
       </div>
       <div class="dl">
-        <a class="btn btn-primary" href="free/CertITech-Subnetting-Ports-Cheat-Sheet.pdf" download>Download (English, PDF)</a>
-        <a class="btn btn-outline" href="free/CertITech-Guia-Subredes-Puertos.pdf" download>Descargar (Español, PDF)</a>
+        <a class="btn btn-primary" href="/free/CertITech-Subnetting-Ports-Cheat-Sheet.pdf" download>Download (English, PDF)</a>
+        <a class="btn btn-outline" href="/free/CertITech-Guia-Subredes-Puertos.pdf" download>Descargar (Español, PDF)</a>
       </div>
     </div>
   </div>
@@ -350,7 +230,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#">Cert<span>ITech</span></a><br>
+      <a class="logo" href="/">Cert<span>ITech</span></a><br>
       <a href="mailto:support@certitechpr.com">support@certitechpr.com</a><br>
       © 2026 CertITech
     </div>
