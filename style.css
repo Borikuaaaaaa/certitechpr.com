@@ -128,3 +128,9 @@ footer .legal { max-width: 640px; }
 nav .lang a { margin: 0; padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 700; color: #cfe0f5; display: inline-block; }
 nav .lang a[aria-current] { background: #fff; color: var(--navy); }
 @media (max-width: 860px) { nav .lang a { display: inline-block; } .lang { margin-left: 0; } nav .btn { display: none; } }
+
+/* Logo images */
+.logo img { height: 44px; width: auto; display: block; }
+.footer-logo { display: inline-block; margin-bottom: 10px; }
+.footer-logo img { height: 75px; }
+@media (max-width: 860px) { .logo img { height: 38px; } }
