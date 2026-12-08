@@ -24,6 +24,10 @@
 </head>
 <body>
 
+<!-- Christmas sale banner: hides itself after Dec 26, 2026 11:59 PM AST. Delete this block after the sale. -->
+<div class="promo" id="promo-navidad" hidden><div class="wrap">🎄 <strong>Oferta de Navidad:</strong> Network+ y Security+ por <strong>$40</strong> (antes $80) con el código <code>NAVIDAD50</code>. Hasta el 26 de diciembre. <a href="https://certitech.gumroad.com/l/certitech-bundle/NAVIDAD50">Aprovecha →</a></div></div>
+<script>if (Date.now() < Date.UTC(2026, 11, 27, 4)) document.getElementById('promo-navidad').hidden = false;</script>
+
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/es/"><img src="/img/logo-header.svg" alt="CertITech Academy" width="147" height="44"></a>

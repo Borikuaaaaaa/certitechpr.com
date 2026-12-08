@@ -146,3 +146,8 @@ nav .lang a[aria-current] { background: #fff; color: var(--navy); }
 .ribbon { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--blue-2); color: #fff; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
 #pricing > .wrap > .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
 @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Christmas sale banner (NAVIDAD50) */
+.promo { background: #ef5350; color: #fff; font-size: 15px; line-height: 1.4; text-align: center; padding: 9px 0; }
+.promo code { background: rgba(255,255,255,.22); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+.promo a { color: #fff; font-weight: 700; text-decoration: underline; margin-left: 4px; white-space: nowrap; }
