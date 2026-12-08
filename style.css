@@ -134,3 +134,15 @@ nav .lang a[aria-current] { background: #fff; color: var(--navy); }
 .footer-logo { display: inline-block; margin-bottom: 10px; }
 .footer-logo img { height: 75px; }
 @media (max-width: 860px) { .logo img { height: 38px; } }
+
+/* Pricing grid (Network+, bundle, Security+) */
+.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; margin-top: 32px; }
+.price-grid .price-card { max-width: none; margin: 0; padding: 28px 24px; display: flex; flex-direction: column; position: relative; border-color: var(--border); box-shadow: var(--shadow); }
+.price-grid .price-card.featured { border-color: var(--blue-2); box-shadow: 0 16px 40px rgba(21,101,192,.18); }
+.price-grid .price-card > strong { min-height: 2.8em; display: flex; align-items: center; justify-content: center; }
+.price-grid .price { font-size: 52px; }
+.price-grid .checks { flex: 1; font-size: 16px; }
+.price-grid .btn { font-size: 17px; }
+.ribbon { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--blue-2); color: #fff; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+#pricing > .wrap > .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+@media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; gap: 28px; } }
