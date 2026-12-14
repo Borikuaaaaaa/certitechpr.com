@@ -151,3 +151,4 @@ nav .lang a[aria-current] { background: #fff; color: var(--navy); }
 .promo { background: #ef5350; color: #fff; font-size: 15px; line-height: 1.4; text-align: center; padding: 9px 0; }
 .promo code { background: rgba(255,255,255,.22); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
 .promo a { color: #fff; font-weight: 700; text-decoration: underline; margin-left: 4px; white-space: nowrap; }
+.feature .copy .btn { margin-top: 20px; }
