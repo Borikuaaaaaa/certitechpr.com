@@ -34,9 +34,16 @@
     <nav>
       <span class="lang"><a href="/" aria-current="true" lang="en">EN</a><a href="/es/" lang="es">ES</a><a href="/pt/" lang="pt">PT</a></span>
       <a href="#features">Features</a>
-      <a href="#free">Free cheat sheet</a>
-      <a href="#secplus">Security+</a>
-      <a href="#asvab">ASVAB</a>
+      <details class="menu">
+        <summary>Courses</summary>
+        <div class="menu-panel">
+          <a href="#features"><span class="mi">💻</span><span><strong>Network+ (N10-009)</strong><small>Subnetting, ports, PBQ labs · $40</small></span></a>
+          <a href="#secplus"><span class="mi">🛡️</span><span><strong>Security+ (SY0-701 &amp; SY0-801)</strong><small>Both exam versions in one app · $40</small></span></a>
+          <a href="#pricing"><span class="mi">📦</span><span><strong>Bundle: Network+ + Security+</strong><small>Both kits · $65, save $15</small></span></a>
+          <a href="#asvab"><span class="mi">🎖️</span><span><strong>ASVAB review (in Spanish)</strong><small>3 full practice exams · $50</small></span></a>
+          <a href="#free"><span class="mi">📄</span><span><strong>Free cheat sheet</strong><small>Network+ ports and subnetting · free</small></span></a>
+        </div>
+      </details>
       <a href="#faq">FAQ</a>
       <!-- BUY LINKS: header and hero buttons scroll to #pricing; the pricing cards go to Gumroad: /l/certitech (Network+), /l/certitech-bundle, /l/certitech-secplus. -->
       <a class="btn btn-primary buy" href="#pricing">Get CertITech</a>
@@ -315,5 +322,12 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "281ec021586f423499e0fec3c69c979d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+document.querySelectorAll('details.menu').forEach(function (m) {
+  m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
+  document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+});
+</script>
 </body>
 </html>
